@@ -1,24 +1,24 @@
 {
   "files": {
-    "main.css": "/dev/static/css/main.d09a31a1.chunk.css",
-    "main.js": "/dev/static/js/main.ba6e79af.chunk.js",
-    "main.js.map": "/dev/static/js/main.ba6e79af.chunk.js.map",
+    "main.css": "/dev/static/css/main.61991a64.chunk.css",
+    "main.js": "/dev/static/js/main.e4a59f15.chunk.js",
+    "main.js.map": "/dev/static/js/main.e4a59f15.chunk.js.map",
     "runtime-main.js": "/dev/static/js/runtime-main.dc913cb8.js",
     "runtime-main.js.map": "/dev/static/js/runtime-main.dc913cb8.js.map",
-    "static/js/2.83838546.chunk.js": "/dev/static/js/2.83838546.chunk.js",
-    "static/js/2.83838546.chunk.js.map": "/dev/static/js/2.83838546.chunk.js.map",
+    "static/js/2.a3278fd0.chunk.js": "/dev/static/js/2.a3278fd0.chunk.js",
+    "static/js/2.a3278fd0.chunk.js.map": "/dev/static/js/2.a3278fd0.chunk.js.map",
     "index.html": "/dev/index.html",
-    "precache-manifest.6c675bcdbb0af8ebedeea1ab16c54561.js": "/dev/precache-manifest.6c675bcdbb0af8ebedeea1ab16c54561.js",
+    "precache-manifest.c24b7926587b2e610a4c0a6048869a0a.js": "/dev/precache-manifest.c24b7926587b2e610a4c0a6048869a0a.js",
     "service-worker.js": "/dev/service-worker.js",
-    "static/css/main.d09a31a1.chunk.css.map": "/dev/static/css/main.d09a31a1.chunk.css.map",
-    "static/js/2.83838546.chunk.js.LICENSE.txt": "/dev/static/js/2.83838546.chunk.js.LICENSE.txt",
+    "static/css/main.61991a64.chunk.css.map": "/dev/static/css/main.61991a64.chunk.css.map",
+    "static/js/2.a3278fd0.chunk.js.LICENSE.txt": "/dev/static/js/2.a3278fd0.chunk.js.LICENSE.txt",
     "static/media/1.png": "/dev/static/media/1.94217953.png",
     "static/media/5.png": "/dev/static/media/5.e4bf6b78.png"
   },
   "entrypoints": [
     "static/js/runtime-main.dc913cb8.js",
-    "static/js/2.83838546.chunk.js",
-    "static/css/main.d09a31a1.chunk.css",
-    "static/js/main.ba6e79af.chunk.js"
+    "static/js/2.a3278fd0.chunk.js",
+    "static/css/main.61991a64.chunk.css",
+    "static/js/main.e4a59f15.chunk.js"
   ]
 }
