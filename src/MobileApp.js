@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
 import anime from "animejs";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,11 +11,15 @@ import MobileProjects from "./components/pages/projects/mobile/MobileProjects";
 import MobileAbout from "./components/pages/about/mobile/MobileAbout";
 import "./style/mobile/mobile.css";
 
+const MOBILE_CANVAS_FADE_MS = 500;
+
 const MobileApp = () => {
     const dispatch = useDispatch();
     const nav = useSelector((state) => state.nav);
 
     const pageRef = useRef(null);
+    const [canvasVisible, setCanvasVisible] = useState(false);
+    const [canvasReady, setCanvasReady] = useState(false);
 
     const navKey = useMemo(() => {
         if (!nav) return "Home";
@@ -32,7 +36,30 @@ const MobileApp = () => {
     }, [dispatch, nav]);
 
     useEffect(() => {
-        if (navKey !== "Home") return;
+        let raf1 = 0;
+        let raf2 = 0;
+        let readyTimer = null;
+
+        raf1 = requestAnimationFrame(() => {
+            raf2 = requestAnimationFrame(() => {
+                setCanvasVisible(true);
+                readyTimer = setTimeout(() => {
+                    setCanvasReady(true);
+                }, MOBILE_CANVAS_FADE_MS);
+            });
+        });
+
+        return () => {
+            cancelAnimationFrame(raf1);
+            cancelAnimationFrame(raf2);
+            if (readyTimer) {
+                clearTimeout(readyTimer);
+            }
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!canvasReady || navKey !== "Home") return;
 
         const root = pageRef.current;
         if (!root) return;
@@ -68,11 +95,15 @@ const MobileApp = () => {
             duration: 2250,
             delay: (el, i) => 10 * (i + 1),
         });
-    }, [navKey]);
+
+        return () => {
+            anime.remove([".m-letter", ".m-lettera"]);
+        };
+    }, [navKey, canvasReady]);
 
     return (
         <div className="m-root">
-            <div className="m-shell">
+            <div className={`m-shell ${canvasVisible ? "is-visible" : ""}`}>
                 <div className="m-content">
                     <SwitchTransition mode="out-in">
                         <CSSTransition
@@ -83,7 +114,7 @@ const MobileApp = () => {
                             unmountOnExit
                         >
                             <div ref={pageRef} className="m-pageHost">
-                                {navKey === "Home" && <MobileHome />}
+                                {navKey === "Home" && canvasReady && <MobileHome />}
                                 {navKey === "Experience" && <MobileExperience />}
                                 {navKey === "Projects" && <MobileProjects />}
                                 {navKey === "About Me" && <MobileAbout />}

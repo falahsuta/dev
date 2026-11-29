@@ -29,7 +29,7 @@ const paragraph = {
   userSelect: "none",
 };
 
-const Content = () => {
+const Content = ({ canvasReady = true }) => {
   const [home, setHome] = useState(false);
   const nav = useSelector((state) => state.nav);
 
@@ -38,51 +38,79 @@ const Content = () => {
   const letterRefL2 = useRef();
   const letterRefL3 = useRef();
   const smallText = useRef();
+  const hasPlayedInitialRef = useRef(false);
 
   useEffect(() => {
-    if (nav === "Home") {
-      setTimeout(() => {
-        setHome(true);
-        letterRef.current.innerHTML = letterRef.current.textContent.replace(
-          /\S/g,
-          "<span class='letter'>$&</span>"
-        );
-
-        letterRefL2.current.innerHTML = letterRefL2.current.textContent.replace(
-          /\S/g,
-          "<span class='letter'>$&</span>"
-        );
-
-        letterRefL3.current.innerHTML = letterRefL3.current.textContent.replace(
-          /\S/g,
-          "<span class='letter'>$&</span>"
-        );
-
-        smallText.current.innerHTML = smallText.current.textContent.replace(
-          /\S/g,
-          "<span class='lettera'>$&</span>"
-        );
-
-        anime({
-          targets: ".letter",
-          rotateY: [-90, 0],
-          duration: 4800,
-          delay: (el, i) => 45 * i,
-        });
-
-        anime({
-          targets: ".ml12 .lettera",
-          opacity: [0, 1],
-          easing: "easeInOutQuad",
-          duration: 2250,
-          delay: (el, i) => 10 * (i + 1),
-        });
-      }, 300);
-    }
-    if (nav !== "Home") {
+    if (!canvasReady) {
       setHome(false);
+      return;
     }
-  }, [nav]);
+
+    if (nav === "Home") {
+      const delay = hasPlayedInitialRef.current ? 300 : 80;
+      const timer = setTimeout(() => {
+        hasPlayedInitialRef.current = true;
+        setHome(true);
+      }, delay);
+
+      return () => clearTimeout(timer);
+    }
+
+    setHome(false);
+  }, [nav, canvasReady]);
+
+  useEffect(() => {
+    if (!home) return;
+    if (
+      !letterRef.current ||
+      !letterRefL2.current ||
+      !letterRefL3.current ||
+      !smallText.current
+    ) {
+      return;
+    }
+
+    letterRef.current.innerHTML = content["Home"]["line1"].replace(
+      /\S/g,
+      "<span class='letter'>$&</span>"
+    );
+
+    letterRefL2.current.innerHTML = content["Home"]["line2"].replace(
+      /\S/g,
+      "<span class='letter'>$&</span>"
+    );
+
+    letterRefL3.current.innerHTML = content["Home"]["line3"].replace(
+      /\S/g,
+      "<span class='letter'>$&</span>"
+    );
+
+    smallText.current.innerHTML = content["Home"]["line4"].replace(
+      /\S/g,
+      "<span class='lettera'>$&</span>"
+    );
+
+    anime.remove([".letter", ".ml12 .lettera"]);
+
+    anime({
+      targets: ".letter",
+      rotateY: [-90, 0],
+      duration: 4800,
+      delay: (el, i) => 45 * i,
+    });
+
+    anime({
+      targets: ".ml12 .lettera",
+      opacity: [0, 1],
+      easing: "easeInOutQuad",
+      duration: 2250,
+      delay: (el, i) => 10 * (i + 1),
+    });
+
+    return () => {
+      anime.remove([".letter", ".ml12 .lettera"]);
+    };
+  }, [home]);
 
   return (
     <>

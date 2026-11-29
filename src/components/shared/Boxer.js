@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import { Paper, Container, Grid } from "@material-ui/core";
 
 import Content from "../pages/home/Content";
 import Sidebar from "./Sidebar";
+
+const CANVAS_FADE_MS = 600;
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -18,10 +20,45 @@ const useStyles = makeStyles((theme) => ({
       boxShadow: "0px 8px 45px 0 rgba(31, 31, 31, 0.15)",
     },
   },
+  canvas: {
+    opacity: 0,
+    transform: "translateY(12px) scale(0.985)",
+    transition: `opacity ${CANVAS_FADE_MS}ms cubic-bezier(0.22, 1, 0.36, 1), transform ${CANVAS_FADE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+    willChange: "opacity, transform",
+  },
+  canvasVisible: {
+    opacity: 1,
+    transform: "translateY(0) scale(1)",
+  },
 }));
 
 const Boxer = () => {
   const classes = useStyles();
+  const [canvasVisible, setCanvasVisible] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  useEffect(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+    let readyTimer = null;
+
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setCanvasVisible(true);
+        readyTimer = setTimeout(() => {
+          setCanvasReady(true);
+        }, CANVAS_FADE_MS);
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      if (readyTimer) {
+        clearTimeout(readyTimer);
+      }
+    };
+  }, []);
 
   const spacing = (num) => {
     return <div style={{ marginTop: "3px", width: "30px", height: num }}></div>;
@@ -33,7 +70,11 @@ const Boxer = () => {
         {spacing(43)}
 
         <Grid container direction="row" justify="center" alignItems="center">
-          <div className={classes.root}>
+          <div
+            className={`${classes.root} ${classes.canvas} ${
+              canvasVisible ? classes.canvasVisible : ""
+            }`}
+          >
             <Paper elevation={0}>
               <Grid
                 container
@@ -43,7 +84,7 @@ const Boxer = () => {
               >
                 <Grid item xs={9}>
                   <div style={{ marginLeft: "60px" }}>
-                    <Content />
+                    <Content canvasReady={canvasReady} />
                   </div>
                 </Grid>
                 <Grid item xs={3}>
@@ -54,7 +95,7 @@ const Boxer = () => {
                       // paddingBottom: "24px",
                     }}
                   >
-                    <Sidebar />
+                    <Sidebar canvasReady={canvasReady} />
                   </div>
                 </Grid>
               </Grid>

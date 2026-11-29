@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux";
 import { selectNav } from "../../actions";
 import "../../style/Sidebar.css";
 
-const Sidebar = () => {
+const Sidebar = ({ canvasReady = true }) => {
   const dispatch = useDispatch();
 
   const [onSelect, setOnSelect] = useState("Home");
@@ -14,10 +14,14 @@ const Sidebar = () => {
   const [first, setFirst] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => {
+    if (!canvasReady) return;
+
+    const timer = setTimeout(() => {
       setFirst(true);
-    }, 300);
-  }, []);
+    }, 80);
+
+    return () => clearTimeout(timer);
+  }, [canvasReady]);
 
   const menus = ["Home", "Experience", "Projects", "About Me"].map((menu) => {
     return (
