@@ -1,47 +1,24 @@
 import React from "react";
-import ScrollHorizontal from "react-scroll-horizontal";
 
-import { data } from "./exp-data";
+import { EXPERIENCE_LIST } from "../../../data";
+import HorizontalCardList from "../../shared/HorizontalCardList";
 import ExpCard from "./ExpCard";
-import ScrollUp from "../../shared/ScrollUp";
 
 const Experience = () => {
   return (
-    <>
-      <div
-        style={{
-          height: `22.7em`,
-          width: "530px",
-          borderRadius: "20px",
-        }}
-      >
-        <ScrollHorizontal>
-          {data.map((element, index) => {
-            const margin =
-              index % 2 === 0
-                ? index === 0
-                  ? "50px 35px"
-                  : "50px 45px"
-                : "100px 45px";
-
-            return (
-              <div key={element.header} style={{ margin }}>
-                <ExpCard
-                  header={element.header}
-                  role={element.role}
-                  tenure={element.tenure}
-                  text={element.text}
-                  logo={element.logo}
-                />
-              </div>
-            );
-          })}
-        </ScrollHorizontal>
-        <div style={{ marginLeft: "220px" }}>
-          <ScrollUp />
-        </div>
-      </div>
-    </>
+    <HorizontalCardList
+      items={EXPERIENCE_LIST}
+      getKey={(element) => element.header}
+      renderItem={(element) => (
+        <ExpCard
+          header={element.header}
+          role={element.role}
+          tenure={element.tenure}
+          text={element.text}
+          logo={element.logo}
+        />
+      )}
+    />
   );
 };
 

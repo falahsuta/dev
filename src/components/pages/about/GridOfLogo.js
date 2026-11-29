@@ -1,6 +1,6 @@
 import React from "react";
 import Logo from "./Logo";
-import items from "./logo-content-link";
+import { SOCIAL_LINKS } from "../../../data";
 
 const styleByKey = {
   github: { marginLeft: -10, marginRight: 0 },
@@ -24,7 +24,7 @@ const GridOfLogo = () => {
         boxSizing: "border-box",
       }}
     >
-      {items.map((item) => (
+      {SOCIAL_LINKS.map((item) => (
         <div key={item.key} style={styleByKey[item.key]}>
           <Logo
             text={item.text}

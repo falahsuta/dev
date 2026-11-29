@@ -28,7 +28,7 @@ const Logo = (props) => {
     if (props.mobile) {
       setIsShown(true);
     }
-  }, []);
+  }, [props.mobile]);
 
   return (
     <>

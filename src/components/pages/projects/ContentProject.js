@@ -1,42 +1,19 @@
 import React from "react";
-import ScrollHorizontal from "react-scroll-horizontal";
 
-import ScrollUp from "../../shared/ScrollUp";
-import { data } from "./data-proj";
+import { PROJECTS_LIST } from "../../../data";
+import HorizontalCardList from "../../shared/HorizontalCardList";
 import PortoCard from "./PortoCard";
 
 const ContentProject = () => {
   return (
-    <>
-      <div
-        style={{
-          height: `22.7em`,
-          width: "530px",
-          borderRadius: "20px",
-        }}
-      >
-        <ScrollHorizontal>
-          {data.map((element, index) => {
-            const margin =
-              index % 2 === 0
-                ? index === 0
-                  ? "50px 35px"
-                  : "50px 45px"
-                : "100px 45px";
-
-            return (
-              <div key={element.header} style={{ margin }}>
-                <PortoCard header={element.header} text={element.text} />
-              </div>
-            );
-          })}
-        </ScrollHorizontal>
-        <div style={{ marginLeft: "220px" }}>
-          <ScrollUp />
-        </div>
-      </div>
-    </>
+    <HorizontalCardList
+      items={PROJECTS_LIST}
+      getKey={(element) => element.header}
+      renderItem={(element) => (
+        <PortoCard header={element.header} text={element.text} />
+      )}
+    />
   );
 };
 
-export default ContentProject;
+export default React.memo(ContentProject);

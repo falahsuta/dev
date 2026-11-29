@@ -10,7 +10,7 @@ import { useOverShadowStyles } from "@mui-treasury/styles/shadow/over";
 import { Dialog, Paper, Slide } from "@material-ui/core";
 
 import DialExp from "./DialExp";
-import { detailData } from "./exp-data-detail";
+import { EXPERIENCE_DETAIL_BY_HEADER } from "../../../data";
 
 const useStyles = makeStyles(({ breakpoints, spacing, palette, typography }) => ({
   root: {
@@ -108,7 +108,8 @@ const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-const PortoCard = (props) => {
+const ExpCard = (props) => {
+  const { DialogContentComponent = DialExp } = props;
   const styles = useStyles();
   const [openClick, setOpenClick] = useState(false);
   const {
@@ -174,11 +175,14 @@ const PortoCard = (props) => {
         scroll="paper"
         disableScrollLock
         PaperComponent={() => (
-          <DialExp header={props.header} data={detailData[props.header]} />
+          <DialogContentComponent
+            header={props.header}
+            data={EXPERIENCE_DETAIL_BY_HEADER[props.header]}
+          />
         )}
       />
     </>
   );
 };
 
-export default React.memo(PortoCard);
+export default React.memo(ExpCard);

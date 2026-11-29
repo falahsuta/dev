@@ -1,5 +1,5 @@
 import React from "react";
-import items from "../logo-content-link";
+import { SOCIAL_LINKS } from "../../../../data";
 
 const MobileGridOfLogo = (props) => {
 	const { noGreyBorder = true } = props;
@@ -14,7 +14,7 @@ const MobileGridOfLogo = (props) => {
 
 	return (
 		<div className="m-aboutLinksGrid">
-			{items.map((item) => (
+			{SOCIAL_LINKS.map((item) => (
 				<button
 					key={item.key}
 					type="button"

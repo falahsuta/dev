@@ -10,7 +10,7 @@ import { useOverShadowStyles } from "@mui-treasury/styles/shadow/over";
 import { Dialog, Paper, Slide } from "@material-ui/core";
 
 import DialProj from "./DialProj";
-import { detailData } from "./data-detail-proj";
+import { PROJECTS_DETAIL_BY_HEADER } from "../../../data";
 
 const FALLBACK_IMAGE_URL =
   "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Git_icon.svg/2000px-Git_icon.svg.png";
@@ -85,7 +85,7 @@ const PortoCard = (props) => {
   const shadowStyles = useOverShadowStyles();
 
   const mediaUrl = useMemo(() => {
-    const primary = detailData[props.header]?.gif || "";
+    const primary = PROJECTS_DETAIL_BY_HEADER[props.header]?.gif || "";
     if (!primary) {
       return FALLBACK_IMAGE_URL;
     }
@@ -130,7 +130,10 @@ const PortoCard = (props) => {
         scroll="paper"
         disableScrollLock
         PaperComponent={() => (
-          <DialProj header={props.header} data={detailData[props.header]} />
+          <DialProj
+            header={props.header}
+            data={PROJECTS_DETAIL_BY_HEADER[props.header]}
+          />
         )}
       />
     </>

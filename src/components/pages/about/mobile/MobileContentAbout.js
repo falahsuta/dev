@@ -1,16 +1,15 @@
 import React from "react";
 import MobileGridOfLogo from "./MobileGridOfLogo";
-import content from "../dynamic-content";
+import { ABOUT_CONTENT } from "../../../../data";
 
-const MobileContentAbout = (props) => {
-  const { nav } = props;
+const MobileContentAbout = () => {
   return (
     <div className="m-about">
-      <h2 className="m-aboutTitle">{content[nav] ? content[nav].title : ""}</h2>
-      <div className="m-aboutDesc">{content[nav] ? content[nav].desc : ""}</div>
+      <h2 className="m-aboutTitle">{ABOUT_CONTENT.title}</h2>
+      <div className="m-aboutDesc">{ABOUT_CONTENT.desc}</div>
 
-        <div className="m-aboutLogos">
-        <div className="m-aboutDesc">{content[nav] ? content[nav].contact : ""}</div>
+      <div className="m-aboutLogos">
+        <div className="m-aboutDesc">{ABOUT_CONTENT.contact}</div>
         <MobileGridOfLogo />
       </div>
     </div>
